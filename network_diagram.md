@@ -1,6 +1,6 @@
 # Network Diagram
 
-![Alt Network Diagram](https://g.gravizo.com/svg?
+[[https://g.gravizo.com/png?
   digraph architecture {
     rankdir=LR;
     ranksep = "1 equally"
@@ -107,4 +107,4 @@
     uswfm3:2 -> FireTV
     uswfm3:3 -> Chromecast
   }
-)
+]]
