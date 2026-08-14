@@ -36,6 +36,26 @@ The pinned Ed25519 host-key fingerprint is
 `SHA256:BK3grzuERZcszchMs13k+XPWb4aL3ZqZEw33Nv6oZUI`. A host-key change is a stop condition until it
 has been verified through an independent trusted path.
 
+The `unifi_controller_audit` Ansible role provides the first modern controller automation entry
+point. It is intentionally read-only: gather facts, verify hostname and required service state, and
+inspect known historical `config.gateway.json` locations. The audit found both `unifi.service` and
+`unifi-core.service` active and found no deployed `config.gateway.json` on the current controller.
+
+### Legacy USG configuration injection
+
+`config.gateway.json` was the historical provisioning override for settings unavailable in the
+UniFi UI on legacy USG gateways. Current Ubiquiti documentation still distinguishes USG as a legacy
+gateway, but no current official help article was found that documents `config.gateway.json` as a
+supported modern interface. It does not configure the CloudKey itself and does not apply to modern
+UniFi gateways.
+
+For the installed USG-Pro-4, treat `config.gateway.json` as a legacy compatibility mechanism, not a
+general controller API. Before reintroducing it, capture the live USG configuration and routing
+state, identify the controller's actual Network application data volume, validate the rendered JSON
+offline, back up the Network application, and make provisioning an explicit opt-in operation with
+post-change reachability and route checks. The inactive Kubernetes cluster's old BGP peers must not
+be restored until their addresses, ASNs, and advertised MetalLB prefixes are reconciled.
+
 ### API and credential handling
 
 The local API key in `~/codex.env` can access both the supported integration API and sensitive
