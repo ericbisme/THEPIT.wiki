@@ -21,7 +21,11 @@ Verified 2026-08-14 after the NMC firmware upgrade:
 - No UPS or outlet-group shutdown schedules configured
 - Syslog destination `192.168.1.54:514/udp`, validated end to end
 - FTP disabled after firmware transfer; TCP/21 verified closed
-- HTTP and Telnet enabled; HTTPS and SSH disabled
+- SSH/SCP and HTTPS enabled; FTP, Telnet, and HTTP disabled
+- HTTPS minimum protocol TLS 1.2; generated self-signed certificate SHA-256 fingerprint
+  `38:A0:37:60:1F:23:C7:37:FA:36:AD:78:D3:28:A6:63:11:76:72:94:AA:D7:21:0B:F2:33:45:FD:CD:26:C7:86`
+- SSH ECDSA host-key fingerprint
+  `SHA256:dQb/t7eplTF1H5rLAPNoonpFB3LI9hRJWG01lle0H+U`
 - Factory-default administrative credentials remain in use by operator decision
 
 Treat the reported charge and runtime as unreliable while the battery-connectivity alarm is active.
@@ -76,10 +80,28 @@ cd ansible
 ansible-playbook apc-nmc-config.yml
 ```
 
-The output is `build/apc/config.ini`, which is ignored by Git and mode `0600`. Review it before using
-the NMC web interface at **Configuration > General > User Config File**. The current playbook does not
-upload or apply the file because the card has only plaintext HTTP/Telnet enabled and SSH/SCP disabled.
-Establish and test secure access before automating transport.
+The output is `build/apc/config.ini`, which is ignored by Git and mode `0600`. Review it before any
+apply. The default remains render-only. An explicit apply creates a protected live backup outside
+Git, uploads the partial file using password-authenticated legacy SCP with the committed host key,
+and validates the final management ports:
+
+```bash
+cd ansible
+set -a; source ~/codex.env; set +a
+ansible-playbook apc-nmc-config.yml -e apc_nmc_apply=true
+```
+
+The AP9631 web UI is now at `https://192.168.1.93/`. Its generated certificate is self-signed and
+its subject CN is the UPS serial, not the IP or `apcF8EE73`; verify the fingerprint above rather
+than treating an unqualified browser exception as trust. Replacing it with a locally trusted
+certificate is a later hardening increment.
+
+The secure-management cutover on 2026-08-14 used reversible stages: SSH was enabled and tested by
+authenticated SCP while Telnet remained available; HTTPS with TLS 1.2 was then authenticated while
+HTTP remained available; Telnet and finally HTTP were disabled in separate NMC-only restarts. TCP
+22 and 443 are open, while 21, 23, and 80 are closed. Post-change SNMP showed normal utility output
+at 119 V and Porter received management-interface restart and UPS-communication-restored events,
+with no output-off, shutdown, or outlet-cycle event.
 
 Keep these operations as explicit maintenance procedures rather than unattended playbook tasks:
 
