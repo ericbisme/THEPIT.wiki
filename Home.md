@@ -5,6 +5,8 @@ Operational documentation for the THEPIT house, network, and homelab.
 ## Current evidence and runbooks
 
 - [UniFi equipment inventory](UNIFI-INVENTORY.md)
+- [Motorola MB8600 cable modem](CABLE-MODEM.md)
+- [Brother DCP-L2540DW printer](PRINTER.md)
 - [APC rack UPS](APC-UPS.md)
 - [2026-08-13 synchronized network restart](incidents/2026-08-13-network-restart.md)
 - [Network diagram](<Network Diagram.md>)

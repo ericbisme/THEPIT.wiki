@@ -23,6 +23,7 @@ Times are America/Denver (MDT). Device boot times are inferred from controller-r
 | 14:28:07 | UniFi console kernel boots | Console journal and boot log |
 | 14:28:24 | Console Ethernet carrier returns | Console journal |
 | 14:29:36 | Console receives `192.168.2.2` by DHCP | Console journal |
+| approximately 14:45 | Motorola MB8600 estimated boot | Modem uptime captured on 2026-08-14; estimate is approximate |
 | 14:49:38 | Porter `eno1` physical carrier dropped | Kernel journal |
 | 14:49:45 | USG-Pro-4 estimated boot | Controller uptime |
 | 14:50:19 | `sw-e-1-living` estimated boot | Controller uptime |
@@ -63,6 +64,10 @@ has been found.
 - NUT monitoring on Porter was disabled; `nut-server` had been failed since 2026-07-31 and
   `nut-monitor` was inactive. Therefore no UPS input/output event evidence exists for this window.
 - External UniFi logging was enabled only on 2026-08-14, after the incident.
+- The MB8600 had restarted at approximately 14:45 MDT and subsequently accumulated severe
+  downstream errors and repeated OFDM profile failure/recovery events. This establishes a WAN-side
+  symptom near the incident but does not show whether the modem lost power, restarted independently,
+  or contributed to user-visible impact. See [the cable-modem evidence](../CABLE-MODEM.md).
 - The legacy controller event API returned zero retained events. Device ring buffers and the
   support bundle's per-device logs contain no usable pre-restart records for the window.
 - The console's `reboot-time.log` records repeated improper shutdowns since September 2025,
@@ -113,6 +118,9 @@ has been found.
   depending on the UPS's broken email path.
 - **Improves detection:** Alert when multiple UniFi device uptimes reset within the same window or
   when Porter loses Ethernet carrier.
+- **Improves detection:** Build the read-only MB8600 collector described in
+  [CABLE-MODEM.md](../CABLE-MODEM.md); correlate uptime resets, channel-lock loss, uncorrectable
+  deltas, and OFDM profile events with UniFi WAN and Porter evidence.
 - **Improves response:** Record household impact and whether anyone intentionally power-cycled the
   rack around 14:49 MDT.
 - **Improves diagnosis:** Disable temporary debug logging after a normal coverage window, retain
