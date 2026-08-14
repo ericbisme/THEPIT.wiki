@@ -2,6 +2,9 @@
 
 ## Verified controller inventory — 2026-08-14
 
+The measured gateway requirements, Xfinity/modem constraints, replacement comparison, and migration
+acceptance criteria are maintained in [USG-REPLACEMENT-INVENTORY.md](USG-REPLACEMENT-INVENTORY.md).
+
 The local UniFi integration API was queried read-only on 2026-08-14. The controller at
 `192.168.2.2` reported UniFi Network `10.5.67`, one site named `THEPIT` (internal reference
 `default`), and nine supported devices. All nine reported `ONLINE` and none reported an available
