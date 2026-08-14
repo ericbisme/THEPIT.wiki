@@ -2,12 +2,16 @@
 
 ## Recommendation
 
-Replace the end-of-life USG-Pro-4 and its separate CloudKey+ controller with a **UniFi Dream Machine
-Pro Max (`UDM-Pro-Max`)**. Native 19-inch 1U rack mounting is a site requirement, but the controller
-does not need to remain a separate appliance. The UDM-Pro-Max provides 10G SFP+ WAN and LAN,
-2.5 GbE RJ45 WAN, multi-WAN support, and 5 Gbps IDS/IPS routing. This covers the current 1.2 Gbps
-Xfinity tier and Xfinity's currently advertised X-2Gig service with useful inspected-throughput
-margin.
+**Do not replace the USG-Pro-4 now.** It is meeting the site's current needs, and hardware
+replacement is deferred until it fails or evidence shows a material capacity or security need.
+Keep its configuration, controller backup, recovery procedure, and administrative access tested so
+that run-to-failure is a deliberate lifecycle policy rather than an emergency purchase.
+
+If replacement becomes necessary, the preselected successor is a **UniFi Dream Machine Pro Max
+(`UDM-Pro-Max`)**. Native 19-inch 1U rack mounting is a site requirement, but the controller does not
+need to remain a separate appliance. The UDM-Pro-Max provides 10G SFP+ WAN and LAN, 2.5 GbE RJ45
+WAN, multi-WAN support, and 5 Gbps IDS/IPS routing. Revalidate its price, support status, and current
+alternatives at purchase time rather than treating this inventory as a standing purchase order.
 
 Consolidation removes a separately powered and maintained controller, but expands the appliance's
 failure domain: a UDM-Pro-Max hardware failure removes both routing and management. That is an
