@@ -2,15 +2,25 @@
 
 ## Recommendation
 
-Replace the end-of-life USG-Pro-4 with a **UniFi Gateway Fiber (`UXG-Fiber`)** while retaining the
-current CloudKey+. It is the best fit among current independent UniFi gateways: 10 GbE RJ45 and
-10G SFP+ WAN options, 10G SFP+ LAN, four integrated 2.5 GbE ports, and 5 Gbps IDS/IPS routing. This
-provides useful headroom above the current 1.2 Gbps Xfinity tier without replacing the controller.
+Replace the end-of-life USG-Pro-4 and its separate CloudKey+ controller with a **UniFi Dream Machine
+Pro Max (`UDM-Pro-Max`)**. Native 19-inch 1U rack mounting is a site requirement, but the controller
+does not need to remain a separate appliance. The UDM-Pro-Max provides 10G SFP+ WAN and LAN,
+2.5 GbE RJ45 WAN, multi-WAN support, and 5 Gbps IDS/IPS routing. This covers the current 1.2 Gbps
+Xfinity tier and Xfinity's currently advertised X-2Gig service with useful inspected-throughput
+margin.
+
+Consolidation removes a separately powered and maintained controller, but expands the appliance's
+failure domain: a UDM-Pro-Max hardware failure removes both routing and management. That is an
+acceptable trade for this single-router site because losing either gateway appliance already causes
+the household-critical outage; retain the USG-Pro-4 and a current controller backup as the tested
+rollback path until the new gateway has completed a full usage cycle.
 
 Do not buy a speculative DOCSIS 4.0 modem yet. Keep the Motorola MB8600 until either an
 address-specific Xfinity compatibility check shows a material upload-speed benefit from an approved
 retail DOCSIS 3.1 modem, or Xfinity supports customer-owned modems on X-Class/DOCSIS 4.0. Buy the
-gateway first because a 10 GbE WAN handoff can accommodate either path.
+gateway first because its 2.5 GbE RJ45 and 10G SFP+ WAN interfaces can accommodate either path.
+Prefer the native 2.5 GbE RJ45 WAN for a compatible cable modem; this avoids the cost and heat of
+an SFP+ to RJ45 adapter.
 
 ## Measured live state — 2026-08-14
 
@@ -86,16 +96,15 @@ approved retail list and provisioning support change over time.
 
 | Option | Current published capability | Assessment |
 |---|---|---|
-| `UXG-Fiber` | 10 GbE WAN/LAN; 5 Gbps IDS/IPS; four 2.5 GbE switch ports; $279 | **Recommended.** Preserves CloudKey+, meets current service, and provides sensible multigig headroom. |
-| `UXG-Max` | 2.5 GbE ports; 2.3 Gbps IDS/IPS; $199 | Adequate for current 1.2 Gbps service, but limited headroom for DOCSIS 4.0 or faster inter-VLAN routing. |
-| `UXG-Pro` | 10G SFP+; 3.5 Gbps IDS/IPS; $499 | Rack-mounted but older, slower, and more expensive than UXG-Fiber; poor value for this site. |
-| Cloud Gateway | Varies; replaces controller and gateway | Unnecessary migration scope because the current CloudKey+ is healthy and now automated. |
+| `UDM-Pro-Max` | Native 1U; 10G; 2.5 GbE WAN; 5 Gbps IDS/IPS; $599 | **Recommended.** Best-fit 1U option once retaining the CloudKey+ is not a requirement; higher performance, native modem handoff, and one fewer appliance to maintain. |
+| `UXG-Pro` | Native 1U; 10G SFP+ WAN/LAN; 3.5 Gbps IDS/IPS; $499 | Lower-change option that preserves CloudKey+, but saves only $100 while providing less throughput and requiring an RJ45 transceiver for a multigig cable modem. |
+| `UXG-Enterprise` | Native 1U; 25G/10G/2.5G; 12.5 Gbps IDS/IPS; redundant PSUs; $1,999 | Technically strongest independent option but unjustified for this estate, ISP tier, and maintenance budget. |
+| `UXG-Fiber` | Desktop; 10 GbE WAN/LAN; 5 Gbps IDS/IPS; $279 | Better value but fails the native 1U requirement; use only if a shelf or third-party mount becomes acceptable. |
 
-The existing USW-24-PoE remains a 1 Gbps aggregation bottleneck. A UXG-Fiber can initially serve
-selected multigig systems from its integrated 2.5 GbE ports, but using more than 1 Gbps across the
-broader LAN will eventually require a switch with a 10G uplink. Do not replace the core switch solely
-to improve a single-client speed test; require an actual multigig client or aggregate-throughput
-need first.
+The existing USW-24-PoE remains a 1 Gbps aggregation bottleneck. The UDM-Pro-Max can initially connect
+to it at 1 Gbps, but using more than 1 Gbps across the broader LAN will eventually require a switch
+with a 10G uplink. Do not replace the core switch solely to improve a single-client speed test;
+require an actual multigig client or aggregate-throughput need first.
 
 ## Migration acceptance criteria
 
@@ -115,7 +124,9 @@ and rollback to the powered USG has been tested or remains immediately available
 
 ## Vendor references
 
-- [Ubiquiti Gateway Fiber](https://store.ui.com/us/en/category/all-advanced-hosting/products/uxg-fiber)
+- [Ubiquiti Dream Machine Pro Max](https://store.ui.com/us/en/products/udm-pro-max)
+- [Ubiquiti Dream Machine Pro Max technical specifications](https://techspecs.ui.com/unifi/unifi-cloud-gateways/udm-pro-max?s=us)
+- [Ubiquiti Gateway Pro](https://store.ui.com/us/en/products/uxg-pro)
 - [Ubiquiti independent gateway comparison](https://store.ui.com/us/en/category/all-advanced-hosting)
 - [Xfinity devices certified for enhanced speeds](https://www.xfinity.com/support/articles/upgraded-areas-leased-equipment-required-for-upload-speeds)
 - [Xfinity customer-owned equipment guidance](https://www.xfinity.com/support/articles/list-of-approved-cable-modems)
