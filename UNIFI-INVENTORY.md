@@ -24,6 +24,18 @@ The controller/Cloud Key is not included in the Network application's managed-de
 The historical main-switch model and several device names in the diagram are therefore stale and
 must not be used as deployment inputs without reconciliation.
 
+### Controller SSH and Ansible access
+
+Console SSH was enabled and verified on 2026-08-14. Read-only commands identified hostname `UCKP`,
+Debian 11, Linux `3.18.44-ui-qcom`, and Python 3.9.2 at `/usr/bin/python3`. The controller is modeled
+as `unifi-controller` in the Ansible `unifi_controllers` group, separate from the quarantined
+retired `cloudkey` host and role. Authentication uses the controller's `root` account and
+keyboard-interactive password from `~/codex.env`; no credential is stored in Git.
+
+The pinned Ed25519 host-key fingerprint is
+`SHA256:BK3grzuERZcszchMs13k+XPWb4aL3ZqZEw33Nv6oZUI`. A host-key change is a stop condition until it
+has been verified through an independent trusted path.
+
 ### API and credential handling
 
 The local API key in `~/codex.env` can access both the supported integration API and sensitive
