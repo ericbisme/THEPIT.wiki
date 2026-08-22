@@ -73,7 +73,7 @@ the API key first over HTTP. Installing local DNS and a trusted certificate rema
 
 ### Syslog receiver evidence
 
-Porter at `192.168.1.54` was deployed and verified on 2026-08-14 with `rsyslog` enabled and active,
+Porter at `192.168.10.125` was deployed and verified on 2026-08-14 with `rsyslog` enabled and active,
 listening only on UDP 514. Firewalld permits the nine exact management addresses from the verified
 inventory. A local ingestion test succeeded. No UniFi device logs have yet been observed.
 

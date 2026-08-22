@@ -19,7 +19,8 @@ Verified 2026-08-14 after the NMC firmware upgrade:
 - Reported charge 100%, estimated runtime 1 hour 34 minutes
 - Critical alarm: `The battery is not installed properly.`
 - No UPS or outlet-group shutdown schedules configured
-- Syslog destination `192.168.1.54:514/udp`, validated end to end
+- Syslog destination read back as `192.168.10.125:514/udp` after Porter's VLAN move; a fresh
+  end-to-end event is still required for delivery evidence at the new address
 - FTP disabled after firmware transfer; TCP/21 verified closed
 - SSH/SCP and HTTPS enabled; FTP, Telnet, and HTTP disabled
 - HTTPS minimum protocol TLS 1.2; generated self-signed certificate SHA-256 fingerprint

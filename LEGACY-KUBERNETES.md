@@ -20,6 +20,20 @@ Prometheus, and Traefik, with MetalLB/BGP configured through the legacy USG mech
 - WAN2 is documented as administratively disabled; the historical Loco M5 and Netgear LB1121 were
   not present in the current client inventory. Their physical presence is unverified.
 
+## Node2 boot/storage incident — 2026-08-14
+
+The operator reports that `k8s-node2` is in a firmware boot loop reporting a hard-drive problem and
+then attempting PXE boot. This explains the current lack of a UniFi client record and the
+`No route to host` response at its historical address `192.168.10.127`: the host does not reach an
+installed operating system. This is a node-local storage/boot incident, not evidence of a
+Kubernetes control-plane failure.
+
+Do not reformat, reinstall, or repeatedly change its PXE path until the disk is identified and any
+needed data is recovered. The retained Porter PXE records are obsolete CentOS installers and are
+not a safe recovery mechanism. First capture the exact firmware error, identify the failed disk and
+whether it has data worth preserving, then use a known-good replacement or a non-destructive live
+boot to collect hardware health. Node2 remains unavailable for the planned rebuild.
+
 ## Quarantine decision
 
 Treat this estate as dormant, not deleted. Do not restore BGP peers, PXE settings, port forwards, or
